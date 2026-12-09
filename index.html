@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OPENBRICKS | 운영 가능한 시스템을 만드는 SI 기업</title>
+  <meta name="description" content="오픈브릭스 메인 페이지 프로토타입 (현재 사이트 첫 화면 재현)">
+
+  <!-- 폰트: 영문 Montserrat, 한글 Pretendard -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+
+  <!-- 스타일 -->
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/intro-loader.css">
+
+  <!-- 로딩 연출이 끝날 때까지 메인 문구 애니메이션을 멈춰둠 -->
+  <script>document.documentElement.classList.add('is-loading');</script>
+</head>
+<body>
+  <!-- ===================== 첫 화면 로딩 연출 ===================== -->
+  <div class="introLoader" aria-hidden="true">
+    <div class="loaderLogo">
+      <span class="logoBase"></span>
+      <span class="logoFlow"></span>
+    </div>
+  </div>
+
+  <!-- 접근성: 키보드 사용자를 위한 본문 바로가기 -->
+  <div class="skip"><a class="quickBtn" href="#container">본문바로가기</a></div>
+
+  <div id="app" class="wrap">
+    <div class="lytLayout main">
+      <div class="layoutArea">
+
+        <!-- ===================== 헤더 (GNB) ===================== -->
+        <header class="layoutTop">
+          <div class="cptGnb">
+            <div class="gnbArea">
+              <div class="logoBox">
+                <a href="/" class="logo">OPENBRICKS</a>
+              </div>
+
+              <!-- 1단 메뉴: 마우스를 올리면 아래 하위 메뉴판(allMenuBox.pc)이 펼쳐짐 -->
+              <nav class="gnbBox" aria-label="주메뉴">
+                <div class="menuArea">
+                  <ul class="depth1Group">
+                    <li class="depth1List"><a href="/services" class="depth1Name">Services</a></li>
+                    <li class="depth1List"><a href="/products" class="depth1Name">Products</a></li>
+                    <li class="depth1List"><a href="/ai" class="depth1Name">AI Use Cases</a></li>
+                    <li class="depth1List"><a href="/references" class="depth1Name">References</a></li>
+                    <li class="depth1List"><a href="/company" class="depth1Name">Company</a></li>
+                  </ul>
+                </div>
+              </nav>
+
+              <div class="quickBox">
+                <div class="quickArea">
+                  <ul class="quickGroup">
+                    <li class="item"><a href="/contractUs" class="link">문의하기</a></li>
+                  </ul>
+                  <button type="button" class="menuBtn" aria-label="전체 메뉴 열기" aria-expanded="false" aria-controls="allMenuPc allMenuMo">
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- PC 하위 메뉴판: 1단 메뉴 순서와 같은 순서로 5칸 -->
+              <div class="allMenuBox pc" id="allMenuPc">
+                <div class="inner">
+                  <ul>
+                    <li>
+                      <div class="depth02">
+                        <ul>
+                          <li><a href="/services/cloudInfra">Cloud 플랫폼 <br>인프라</a></li>
+                          <li><a href="/services/systemBuild">시스템구축 SI</a></li>
+                          <li><a href="/services/serviceSbm">서비스연계 SBM</a></li>
+                          <li><a href="/services/devOps">DevOps 및 <br>서비스 운영</a></li>
+                          <li><a href="/services/cloudBase">Cloud 기반 <br>최적화</a></li>
+                        </ul>
+                      </div>
+                    </li>
+                    <li>
+                      <div class="depth02">
+                        <ul>
+                          <li><a href="/products/sbm">i-SBM</a></li>
+                          <li><a href="/products/wms">i-WMS</a></li>
+                          <li><a href="/products/tms">i-TMS</a></li>
+                        </ul>
+                      </div>
+                    </li>
+                    <li></li>
+                    <li></li>
+                    <li>
+                      <div class="depth02">
+                        <ul>
+                          <li><a href="/company/introduce">회사소개</a></li>
+                          <li><a href="/company/orgStrength">조직 및 보유역량</a></li>
+                        </ul>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- 모바일, 태블릿 전체 메뉴 (1280px 이하에서 메뉴 버튼으로 열림) -->
+              <div class="allMenuBox mo" id="allMenuMo">
+                <ul class="depth1Group">
+                  <li class="depth1List">
+                    <a href="/services" class="depth1Name" aria-expanded="false"><span>Services</span></a>
+                    <div class="depth2Cov">
+                      <ul class="depth2Box">
+                        <li class="depth2List"><a href="/services/cloudInfra">Cloud 플랫폼 인프라</a></li>
+                        <li class="depth2List"><a href="/services/systemBuild">시스템구축 SI</a></li>
+                        <li class="depth2List"><a href="/services/serviceSbm">서비스연계 SBM</a></li>
+                        <li class="depth2List"><a href="/services/devOps">DevOps 및 서비스 운영</a></li>
+                        <li class="depth2List"><a href="/services/cloudBase">Cloud 기반 최적화</a></li>
+                      </ul>
+                    </div>
+                  </li>
+                  <li class="depth1List">
+                    <a href="/products" class="depth1Name" aria-expanded="false"><span>Products</span></a>
+                    <div class="depth2Cov">
+                      <ul class="depth2Box">
+                        <li class="depth2List"><a href="/products/sbm">i-SBM</a></li>
+                        <li class="depth2List"><a href="/products/wms">i-WMS</a></li>
+                        <li class="depth2List"><a href="/products/tms">i-TMS</a></li>
+                      </ul>
+                    </div>
+                  </li>
+                  <li class="depth1List"><a href="/ai" class="depth1Name"><span>AI Use Cases</span></a></li>
+                  <li class="depth1List"><a href="/references" class="depth1Name"><span>References</span></a></li>
+                  <li class="depth1List">
+                    <a href="/company" class="depth1Name" aria-expanded="false"><span>Company</span></a>
+                    <div class="depth2Cov">
+                      <ul class="depth2Box">
+                        <li class="depth2List"><a href="/company/introduce">회사소개</a></li>
+                        <li class="depth2List"><a href="/company/orgStrength">조직 및 보유역량</a></li>
+                      </ul>
+                    </div>
+                  </li>
+                </ul>
+                <ul class="quickGroup">
+                  <li class="item"><a href="/contractUs" class="link">문의하기</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- 우측 하단 퀵 버튼 -->
+          <div class="quick">
+            <ul>
+              <li><a href="/contractUs" aria-label="문의하기"></a></li>
+              <li><a href="#container" aria-label="상단으로 이동" id="quickTop"></a></li>
+            </ul>
+          </div>
+        </header>
+
+        <!-- ===================== 메인 첫 화면 ===================== -->
+        <main class="layoutContainer" id="container" tabindex="-1">
+          <div class="layoutMaincont">
+            <div class="cptMain">
+              <div class="sectGroup scene01">
+                <dl class="mainCopy">
+                  <dt class="tit"><span class="text">SYSTEM &amp; PLATFORM <br class="mo_br">ARCHITECTURE</span></dt>
+                  <dd class="dec">
+                    <span class="slogan">Build the Blocks. <br class="mo_br">Connect the Future.</span>
+                    <span class="line">복잡한 기술은 단순하게, 새로운 가능성은 현실로.</span>
+                    <span class="line">고객의 생각을 기술로 만들고, <br class="mo_br">비즈니스의 가능성을 함께 열어갑니다.</span>
+                  </dd>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </main>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/intro-loader.js"></script>
+</body>
+</html>

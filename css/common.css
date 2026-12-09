@@ -1,0 +1,152 @@
+@charset "UTF-8";
+/* =====================================================================
+   common.css : 모든 페이지 공통 (기본 초기화, 레이아웃, 헤더 GNB, 퀵 버튼)
+   현재 openbricks.kr 의 style.css, app.css 에서 메인 첫 화면에 필요한 부분만 옮겨옴
+   ===================================================================== */
+
+/* ---------- 디자인 값 모음 (여기 숫자만 바꾸면 전체에 반영) ---------- */
+:root {
+  --font-base: "Montserrat", "Pretendard Variable", "Pretendard", sans-serif;
+  --color-point: #0E88D3;        /* 메뉴 마우스오버, 슬로건 파란색 */
+  --color-navy-btn: #375579;     /* 헤더 문의하기 버튼 배경 */
+  --color-text-sub: #353a3f;     /* 하위 메뉴 글자 */
+  --color-menu-on-bg: #F4F5F7;   /* 하위 메뉴판에서 마우스 올린 칸 배경 */
+  --bg-main: linear-gradient(270deg, #03101C 0%, #39536B 100%); /* 메인 배경 그라데이션 */
+  --gnb-height: 100px;           /* 헤더 높이 (PC) */
+  --gnb-height-mo: 60px;         /* 헤더 높이 (모바일) */
+}
+
+/* ---------- 기본 초기화 ---------- */
+* { box-sizing: border-box; font-family: var(--font-base); letter-spacing: -0.05em; }
+html, body { -webkit-text-size-adjust: none; text-size-adjust: none; }
+body, div, dl, dt, dd, ul, ol, li, h1, h2, h3, h4, h5, h6, p, button { margin: 0; padding: 0; }
+html, body, button { font-size: 16px; line-height: 1.5; font-family: var(--font-base); color: #000; }
+body { background: #fff; word-break: keep-all; overflow-wrap: break-word; }
+body.noScrl { height: 100vh; overflow: hidden; }
+html, body, .wrap { width: 100%; height: 100%; }
+dl, ul, ol, li { list-style: none; }
+button { border: 0 none; background-color: transparent; cursor: pointer; }
+a { color: #000; text-decoration: none; }
+
+/* 본문 바로가기 (키보드 Tab 으로 포커스될 때만 보임) */
+.skip .quickBtn { display: block; width: 100%; height: 0; background: #092473; font-size: 15px; color: #fff; overflow: hidden; text-align: center; }
+.skip .quickBtn:focus { height: auto; }
+
+/* ---------- 레이아웃 ---------- */
+.lytLayout { width: 100%; height: 100%; }
+.lytLayout.main { background: var(--bg-main); }
+.lytLayout .layoutArea { width: 100%; height: 100%; }
+.lytLayout .layoutArea .layoutTop { position: absolute; width: 100%; }
+.lytLayout .layoutArea .layoutContainer { width: 100%; height: 100%; }
+.lytLayout .layoutArea .layoutContainer .layoutMaincont { width: 100%; height: 100%; }
+
+/* =====================================================================
+   헤더 GNB
+   ===================================================================== */
+.cptGnb { width: 100%; height: var(--gnb-height); position: relative; z-index: 10000; transition: background-color 0.6s ease; }
+.cptGnb .gnbArea { width: 100%; max-width: 1920px; height: var(--gnb-height); margin: 0 auto; padding: 40px 30px; display: flex; align-items: center; justify-content: space-between; }
+
+/* 로고: 기본은 흰색, 메뉴가 열려 헤더가 흰색이 되면 진한 색 로고로 바뀜 */
+.cptGnb .gnbArea .logoBox { width: 240px; height: 40px; padding-right: 100px; flex-shrink: 0; flex-grow: 1; position: relative; z-index: 10; display: flex; align-items: center; }
+.cptGnb .gnbArea .logoBox .logo { flex: 0 0 auto; display: block; width: 182px; height: 28px; font-size: 0; background: url(../images/common/logo-white.svg) left center / 182px 28px no-repeat; transition: background-image 0.6s ease; }
+
+/* 1단 메뉴 */
+.cptGnb .gnbArea .gnbBox { display: flex; justify-content: space-between; flex-grow: 2; flex-shrink: 0; position: relative; z-index: 9; }
+.cptGnb .gnbArea .gnbBox .menuArea { width: 100%; }
+.cptGnb .gnbArea .gnbBox .menuArea .depth1Group { width: 100%; display: flex; justify-content: center; }
+.cptGnb .gnbArea .gnbBox .menuArea .depth1Group .depth1List { width: 160px; }  /* 메뉴 한 칸 너비 */
+.cptGnb .gnbArea .gnbBox .menuArea .depth1Group .depth1List .depth1Name { display: block; position: relative; color: #fff; font-size: 18px; font-weight: 600; line-height: normal; text-align: center; transition: color 0.15s; }
+.cptGnb .gnbArea .gnbBox .menuArea .depth1Group .depth1List .depth1Name:hover { color: var(--color-point); }
+/* 선택된 메뉴 아래 파란 점 */
+.cptGnb .gnbArea .gnbBox .menuArea .depth1Group .depth1List .depth1Name::after { display: none; content: ""; position: absolute; bottom: -43px; left: 50%; transform: translateX(-50%); width: 8px; height: 8px; background: var(--color-point); border-radius: 50%; }
+.cptGnb .gnbArea .gnbBox .menuArea .depth1Group .depth1List.on a { color: var(--color-point) !important; }
+.cptGnb .gnbArea .gnbBox .menuArea .depth1Group .depth1List.on a::after { display: block; }
+
+/* 오른쪽 문의하기, 메뉴 버튼 */
+.cptGnb .gnbArea .quickBox { width: 240px; height: 40px; flex-shrink: 0; flex-grow: 1; position: relative; z-index: 10; }
+.cptGnb .gnbArea .quickBox .quickArea { width: 100%; height: 100%; display: flex; align-items: center; justify-content: flex-end; }
+.cptGnb .gnbArea .quickBox .quickArea .quickGroup { height: 100%; margin-right: 28px; display: flex; }
+.cptGnb .gnbArea .quickBox .quickArea .quickGroup .item { height: 100%; align-content: center; position: relative; }
+.cptGnb .gnbArea .quickBox .quickArea .quickGroup .item .link { width: 100%; padding: 6px 20px; border-radius: 50px; text-align: center; background: var(--color-navy-btn); color: #fff; }
+
+/* 메뉴 버튼 (선 4개로 만든 아이콘, 열리면 X 로 바뀜) */
+.cptGnb .gnbArea .quickBox .quickArea .menuBtn { width: 32px; height: 32px; border-radius: 8px; position: relative; }
+.cptGnb .gnbArea .quickBox .quickArea .menuBtn span { height: 2px; font-size: 0; border-radius: 2px; background: #fff; position: absolute; transition: all 0.2s; }
+.cptGnb .gnbArea .quickBox .quickArea .menuBtn span:nth-child(1) { width: 12px; left: 6px; top: 9px; transition-delay: 0.1s; }
+.cptGnb .gnbArea .quickBox .quickArea .menuBtn span:nth-child(2),
+.cptGnb .gnbArea .quickBox .quickArea .menuBtn span:nth-child(3) { width: 20px; left: 6px; top: 15px; transition-delay: 0s; }
+.cptGnb .gnbArea .quickBox .quickArea .menuBtn span:nth-child(4) { width: 12px; left: 14px; top: 21px; transition-delay: 0.1s; }
+.cptGnb .gnbArea .quickBox .quickArea.active .menuBtn span { background: #000; }
+.cptGnb .gnbArea .quickBox .quickArea.active .menuBtn span:nth-child(1) { width: 0; left: 6px; top: 9px; opacity: 0; transition-delay: 0s; }
+.cptGnb .gnbArea .quickBox .quickArea.active .menuBtn span:nth-child(2) { width: 24px; left: 4px; top: 15px; transform: rotate(45deg); transition-delay: 0.1s; }
+.cptGnb .gnbArea .quickBox .quickArea.active .menuBtn span:nth-child(3) { width: 24px; left: 4px; top: 15px; transform: rotate(-45deg); transition-delay: 0.1s; }
+.cptGnb .gnbArea .quickBox .quickArea.active .menuBtn span:nth-child(4) { width: 0; left: 26px; top: 21px; opacity: 0; transition-delay: 0s; }
+
+/* ---------- PC 하위 메뉴판 ---------- */
+.cptGnb .gnbArea .allMenuBox.pc { width: 100%; min-height: 356px; padding: 0 16px; background: #fff; position: absolute; left: 0; top: var(--gnb-height); z-index: 5; border-top: 1px solid #d7dbdf; box-shadow: 0 20px 20px 0 rgba(0, 0, 0, 0.1); visibility: hidden; opacity: 0; transition: opacity 0.2s, visibility 0.2s; }
+.cptGnb .gnbArea .allMenuBox.pc.active { visibility: visible; opacity: 1; }
+.cptGnb .gnbArea .allMenuBox.pc .inner { max-width: 905px; margin: 0 auto; }
+.cptGnb .gnbArea .allMenuBox.pc .inner > ul { display: flex; align-items: flex-start; justify-content: center; }
+.cptGnb .gnbArea .allMenuBox.pc .inner > ul > li { width: 160px; }  /* 1단 메뉴 한 칸 너비와 같아야 줄이 맞음 */
+.cptGnb .gnbArea .allMenuBox.pc .inner > ul > li .depth02 { padding: 30px 0; }
+.cptGnb .gnbArea .allMenuBox.pc .inner > ul > li .depth02 > ul { display: flex; flex-direction: column; gap: 20px; }
+.cptGnb .gnbArea .allMenuBox.pc .inner > ul > li .depth02 > ul > li { width: 100%; }
+.cptGnb .gnbArea .allMenuBox.pc .inner > ul > li .depth02 > ul > li > a { display: block; width: 100%; text-align: center; font-size: 18px; font-weight: 400; color: var(--color-text-sub); }
+.cptGnb .gnbArea .allMenuBox.pc .inner > ul > li .depth02 > ul > li > a:hover { color: #000; font-weight: 700; }
+.cptGnb .gnbArea .allMenuBox.pc .inner > ul > li.on .depth02 { background: var(--color-menu-on-bg); height: 356px; }
+
+/* ---------- 모바일, 태블릿 전체 메뉴 ---------- */
+.cptGnb .gnbArea .allMenuBox.mo { display: none; width: 100%; height: 100vh; height: 100dvh; padding: 0 16px; border-left: 1px solid #e8e8e8; background: #fff; position: fixed; right: -100%; top: 0; z-index: 5; flex-direction: column; overflow-y: auto; visibility: hidden; transition: right 0.1s; transition-delay: 0s; }
+.cptGnb .gnbArea .allMenuBox.mo.active { right: 0; transition-delay: 0.2s; visibility: visible; }
+.cptGnb .gnbArea .allMenuBox.mo .depth1Group { width: 100%; padding-top: var(--gnb-height); }
+.cptGnb .gnbArea .allMenuBox.mo .depth1Group .depth1List { width: 100%; }
+.cptGnb .gnbArea .allMenuBox.mo .depth1Group .depth1List .depth1Name { display: block; width: 100%; padding: 16px 0; color: #000; font-size: 24px; font-weight: 600; line-height: normal; }
+.cptGnb .gnbArea .allMenuBox.mo .depth1Group .depth1List .depth1Name span { display: inline-block; position: relative; width: max-content; }
+.cptGnb .gnbArea .allMenuBox.mo .depth1Group .depth1List .depth2Cov { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
+.cptGnb .gnbArea .allMenuBox.mo .depth1Group .depth1List .depth2Cov > ul > li > a { display: block; width: 100%; padding: 18px 0; font-size: 18px; font-weight: 400; line-height: 150%; color: #6b7176; }
+.cptGnb .gnbArea .allMenuBox.mo .depth1Group .depth1List.active .depth1Name { color: var(--color-point); }
+/* 펼쳐진 메뉴 옆 화살표 (원본 이미지 대신 CSS 로 그림) */
+.cptGnb .gnbArea .allMenuBox.mo .depth1Group .depth1List.active .depth1Name span::after { content: ""; position: absolute; top: 50%; right: -22px; width: 8px; height: 8px; border-right: 2px solid var(--color-point); border-bottom: 2px solid var(--color-point); transform: translateY(-75%) rotate(45deg); }
+.cptGnb .gnbArea .allMenuBox.mo .quickGroup { width: 100%; margin-top: auto; padding: 20px 0 40px; border-top: 1px solid #C8C8C8; flex-shrink: 0; }
+.cptGnb .gnbArea .allMenuBox.mo .quickGroup .item .link { color: #000; font-size: 18px; font-weight: 500; }
+
+/* ---------- 메뉴가 열렸을 때 헤더 흰색 상태 ---------- */
+.cptGnb.active { background: #fff; }
+.cptGnb.active .gnbArea .logoBox .logo { background-image: url(../images/common/logo-dark.svg); }
+.cptGnb.active .gnbArea .quickBox .quickArea .menuBtn span { background: #000; }
+.cptGnb.active .gnbBox .menuArea .depth1Group .depth1List .depth1Name { color: #000 !important; }
+.cptGnb.active .gnbBox .menuArea .depth1Group .depth1List .depth1Name:hover { color: var(--color-point) !important; }
+
+/* ---------- 반응형 ---------- */
+@media screen and (max-width: 1280px) {
+  .cptGnb .gnbArea .gnbBox { display: none; }
+  .cptGnb .gnbArea .quickBox .quickArea .quickGroup { display: none; }
+  .cptGnb .gnbArea .allMenuBox.pc { display: none; }
+  .cptGnb .gnbArea .allMenuBox.mo { display: flex; }
+}
+@media screen and (max-width: 767px) {
+  .cptGnb { height: var(--gnb-height-mo); }
+  .cptGnb .gnbArea { height: var(--gnb-height-mo); padding: 10px 16px; }
+  .cptGnb .gnbArea .logoBox { width: auto; padding-right: 0; flex-grow: 0; }
+  .cptGnb .gnbArea .quickBox,
+  .cptGnb .gnbArea .quickBox .quickArea { width: auto; min-width: 0; flex: 0 0 auto; }
+  .cptGnb .gnbArea .allMenuBox.mo .depth1Group { padding-top: var(--gnb-height-mo); }
+  .cptGnb .gnbArea .allMenuBox { width: 100%; right: -100%; }
+  .cptGnb .gnbArea .quickBox .quickArea.active .menuBtn span { background: #000; }
+}
+
+/* =====================================================================
+   우측 하단 퀵 버튼
+   ===================================================================== */
+.quick { position: fixed; bottom: 40px; right: 40px; z-index: 9999; }
+.quick ul { display: flex; flex-direction: column; gap: 16px; }
+.quick ul > li { width: 64px; height: 64px; position: relative; }
+.quick ul > li > a { display: block; width: 100%; height: 100%; transition: opacity 0.3s, visibility 0.3s; }
+.quick ul > li:first-of-type > a { background: url(../images/common/quick-contact.svg) 0 0 / 100% 100% no-repeat; }
+/* 맨 위로 버튼: 300px 이상 스크롤했을 때만 보임 */
+.quick ul > li:last-of-type > a { background: url(../images/common/quick-top.svg) 0 0 / 100% 100% no-repeat; opacity: 0; visibility: hidden; }
+.quick ul > li:last-of-type > a.show { opacity: 1; visibility: visible; }
+@media screen and (max-width: 767px) {
+  .quick { bottom: 16px; right: 16px; }
+  .quick ul > li { width: 48px; height: 48px; }
+}

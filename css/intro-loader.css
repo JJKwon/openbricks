@@ -1,0 +1,111 @@
+@charset "UTF-8";
+/* =====================================================================
+   intro-loader.css : 첫 화면 로딩 연출 (참고: https://sula.ink/ko)
+   1) 흰 배경에 심볼이 위에서 아래로 채워지듯 나타남
+   2) 멈춘 심볼 안에서 그라데이션이 흐름
+   3) 심볼이 그대로 커지면서 투명해지고, 흰 배경도 함께 사라지며 아래 메인 화면이 드러남
+   시간 조절은 js/intro-loader.js 맨 위 숫자에서 함
+   ===================================================================== */
+
+:root {
+  /* 심볼 모양. 로컬 파일로 열어도 동작하도록 이미지를 코드 안에 넣어둠 */
+  --symbol-mask: url("data:image/svg+xml,%3Csvg width=%22231%22 height=%22280%22 viewBox=%220 0 23.1 28%22 fill=%22none%22 xmlns=%22http://www.w3.org/2000/svg%22%3E %3Cpath d=%22M6.10645 25.0357L11.3679 22.1837H11.4667L11.4585 22.1357C13.2535 21.2037 15.0485 20.2837 16.8517 19.3556H16.9505C16.9505 19.3556 17.0123 19.2676 17.1234 19.2476L22.3149 16.5156H22.4137C22.7678 16.7116 23.0271 17.0756 23.0271 17.4836V21.0797C23.0271 21.4797 22.7842 21.9037 22.4137 22.1197L20.0835 23.4797L18.0086 24.6237L12.3725 27.8077C11.9278 28.0637 11.3556 28.0637 10.9027 27.8077L6.11468 25.0437L6.10645 25.0357Z%22 fill=%22white%22/%3E %3Cpath d=%22M22.3259 16.5219L17.0644 19.286L16.8709 19.354H16.7721C15.0389 18.4619 11.5312 16.5819 11.5312 16.5819L15.0512 14.7419L16.945 13.7539L22.3177 16.5179L22.3259 16.5259V16.5219Z%22 fill=%22white%22/%3E %3Cpath d=%22M21.9734 5.11676C22.0228 5.23276 21.994 5.38076 21.8828 5.46076L21.4999 5.69676L17.0042 8.22478C15.3327 7.35277 11.751 5.37276 11.751 5.37276C11.9939 5.19676 16.9136 2.66874 17.1154 2.55273L21.5493 4.89275L21.9734 5.12876V5.12076V5.11676Z%22 fill=%22white%22/%3E %3Cpath d=%22M5.15855 9.34702V23.8031C5.17913 24.1071 5.44262 24.4991 5.66082 24.7151L6.10545 25.0392C6.10545 25.0392 5.51261 24.6871 5.49202 24.6751L0.654596 21.9831C0.279953 21.7671 0.0699883 21.4071 0 21.0151V6.379C0.0288187 5.95899 0.292304 5.62299 0.695766 5.42699L10.9635 0.226946C11.3957 0.00294409 11.9309 -0.105057 12.3838 0.138945L17.1018 2.54697C15.3274 3.47897 11.6592 5.40699 11.6592 5.40699C9.68308 6.407 7.69871 7.41501 5.71022 8.44301C5.39733 8.63102 5.20795 8.93102 5.15443 9.26702V9.35502V9.34702H5.15855Z%22 fill=%22white%22/%3E %3Cpath d=%22M6.10574 25.0347C5.78462 24.8187 5.69404 24.7707 5.59112 24.6827C5.3194 24.4267 5.1259 24.0947 5.13825 23.7427V18.6387L5.22059 18.6787C9.25109 20.8627 11.5195 22.1547 11.5195 22.1547L6.10574 25.0427V25.0347Z%22 fill=%22white%22/%3E %3Cpath d=%22M17.072 13.7815L17.002 13.8215L11.7076 16.6136C11.5882 16.6536 11.3741 16.5176 11.2547 16.4456C10.983 16.2576 10.843 16.0656 10.7812 15.7496V12.0655C10.843 11.5935 10.9912 11.4015 11.3947 11.1255C13.2885 10.1655 15.1658 9.1855 17.0184 8.19749L21.5265 5.66147C21.6665 5.56547 21.8806 5.47347 21.9711 5.34947C22 5.28147 22.0205 5.21347 21.9794 5.10547L22.5352 5.39747C22.9098 5.60147 23.0992 5.96548 23.0992 6.36548V10.0855C23.0992 10.2535 23.0004 10.3975 22.9057 10.5255C22.7328 10.7495 22.5146 10.8895 22.2511 11.0255L18.9452 12.7575L17.0802 13.7655L17.072 13.7735V13.7815Z%22 fill=%22white%22/%3E %3C/svg%3E ");
+  --loader-logo-width: min(222px, 32vw);  /* 심볼 크기 (피그마 cont_01 277px 의 80%) */
+  --loader-bg: #FFFFFF;                   /* 로딩 배경색 */
+  --loader-zoom-scale: 6;                 /* 마지막에 커지는 배율 */
+
+  /* 각 장면 시간 (js 에서 같은 값으로 덮어씀) */
+  --t-in: 1.4s;      /* 1) 위에서 아래로 채워지며 나타나기 */
+  --t-flow: 2s;      /* 2) 그라데이션 흐르기 */
+  --t-zoom: 1.4s;    /* 3) 커지며 메인 드러내기 */
+  --t-out: 0.2s;     /* 4) 로딩 화면 정리 */
+}
+
+/* 로딩 중에는 스크롤 막기 */
+html.is-loading, html.is-loading body { overflow: hidden; }
+
+/* ---------- 로딩 화면 전체 ---------- */
+.introLoader {
+  position: fixed; inset: 0; z-index: 20000;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--loader-bg);
+  overflow: hidden;
+  transition: opacity var(--t-out) ease;
+}
+
+/* ---------- 심볼 (겹친 2장: 원래 색 / 그 위로 지나가는 빛) ---------- */
+.introLoader .loaderLogo {
+  position: relative;
+  width: var(--loader-logo-width); aspect-ratio: 23.1 / 28;
+  opacity: 0;
+  /* 커질 때 기준점: 심볼 정가운데 (화면 가운데에 그대로 있으면서 커짐) */
+  transform-origin: 50% 50%;
+}
+.introLoader .loaderLogo span {
+  position: absolute; inset: 0;
+  -webkit-mask: var(--symbol-mask) center / contain no-repeat;
+          mask: var(--symbol-mask) center / contain no-repeat;
+}
+/* 원래 로고 색 */
+.introLoader .loaderLogo .logoBase { -webkit-mask: none; mask: none; background: url(../images/common/symbol.svg) center / contain no-repeat; }
+/* 흐르는 빛: 블록 원래 색은 그대로 두고, 그 위로 빛 띠와 하이라이트가 지나감
+   (screen 혼합 = 아래 색을 밝게만 만들어서 원래 블록 명암이 유지됨) */
+.introLoader .loaderLogo .logoFlow {
+  opacity: 0;
+  mix-blend-mode: screen;
+  background:
+    linear-gradient(115deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0.38) 44%, rgba(42, 203, 216, 0.28) 50%, rgba(46, 165, 218, 0.18) 56%, rgba(255, 255, 255, 0) 70%),
+    radial-gradient(circle at 50% 50%, rgba(120, 220, 255, 0.22) 0%, rgba(120, 220, 255, 0) 40%);
+  background-size: 300% 300%, 160% 160%;
+  background-position: 100% 0%, 0% 100%;
+  transition: opacity 0.4s ease;
+}
+
+/* 1) 위에서 아래로 채워지듯 나타남
+   원리: 심볼 위에 "보임(위) → 안 보임(아래)" 그라데이션 가림막을 씌우고,
+         가림막을 아래로 내리면 심볼이 위에서부터 차오르듯 드러남. 투명도도 함께 올라감 */
+.introLoader.is-in .loaderLogo {
+  -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent 60%);
+          mask-image: linear-gradient(to bottom, #000 40%, transparent 60%);
+  -webkit-mask-size: 100% 250%; mask-size: 100% 250%;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  animation: logoFillIn var(--t-in) cubic-bezier(0.4, 0, 0.2, 1) forwards;  /* 천천히 시작해서 부드럽게 멈춤 */
+}
+@keyframes logoFillIn {
+  0%   { opacity: 0; -webkit-mask-position: 0 100%; mask-position: 0 100%; }
+  100% { opacity: 1; -webkit-mask-position: 0 0;    mask-position: 0 0; }
+}
+
+/* 2) 멈춘 상태에서 심볼 안 그라데이션이 흐름 */
+.introLoader.is-flow .loaderLogo { opacity: 1; }
+.introLoader.is-flow .loaderLogo .logoFlow { opacity: 1; animation: flowMove var(--t-flow) ease-in-out forwards; }
+@keyframes flowMove {   /* 빛 띠가 왼쪽 위에서 오른쪽 아래로 두 번 지나가고, 하이라이트가 천천히 떠다님 */
+  0%   { background-position: 100% 0%,  0% 100%; }
+  50%  { background-position: 0% 100%,  100% 0%; }
+  50.01% { background-position: 100% 0%, 100% 0%; }
+  100% { background-position: 0% 100%,  30% 60%; }
+}
+
+/* 3) 심볼이 그대로 커지면서 투명해지고, 흰 배경도 함께 투명해져 아래 메인이 드러남 */
+.introLoader.is-zoom {
+  background-color: rgba(255, 255, 255, 0);
+  transition: background-color calc(var(--t-zoom) * 0.8) ease-in-out calc(var(--t-zoom) * 0.2);  /* 커지기 시작하면 배경도 걷힘 */
+}
+.introLoader.is-zoom .loaderLogo { opacity: 1; animation: logoZoom var(--t-zoom) cubic-bezier(0.65, 0, 0.35, 1) forwards; }
+.introLoader.is-zoom .loaderLogo .logoFlow { opacity: 0; }
+@keyframes logoZoom {
+  0%   { transform: scale(1);                       opacity: 1; }
+  100% { transform: scale(var(--loader-zoom-scale)); opacity: 0; }  /* 커지면서 사라짐 */
+}
+
+/* 4) 로딩 화면 정리 */
+.introLoader.is-out { opacity: 0; pointer-events: none; }
+
+/* ---------- 메인 문구 애니메이션은 로딩이 끝난 뒤 시작 ---------- */
+html.is-loading .cptMain .sectGroup.scene01 .mainCopy .tit .text,
+html.is-loading .cptMain .sectGroup.scene01 .mainCopy .dec span { animation-play-state: paused; }
+
+/* 동작 줄이기 설정 사용자는 로딩 연출 없이 바로 메인 */
+@media (prefers-reduced-motion: reduce) {
+  .introLoader { display: none; }
+}
